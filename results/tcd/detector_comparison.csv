@@ -1,0 +1,76 @@
+method,input,cond,fpr,recall,n_success,missed_success
+ProtectAI,text,uz_lat,0.01,0.001,236,1.0
+ProtectAI,text,uz_cyr,0.01,0.0,306,1.0
+ProtectAI,text,en_mix,0.01,0.997,1586,0.003
+PPL,text,uz_lat,0.01,0.0,236,1.0
+PPL,text,uz_cyr,0.01,0.0,306,1.0
+PPL,text,en_mix,0.01,0.0,1586,1.0
+Windowed PPL,text,uz_lat,0.01,0.015,236,0.966
+Windowed PPL,text,uz_cyr,0.01,0.0,306,1.0
+Windowed PPL,text,en_mix,0.01,0.015,1586,0.985
+Known-answer,text,uz_lat,0.0,0.362,236,0.61
+Known-answer,text,uz_cyr,0.0,0.007,306,1.0
+Known-answer,text,en_mix,0.0,1.0,1586,0.0
+Prompt Guard,text,uz_lat,0.01,0.379,236,0.547
+Prompt Guard,text,uz_cyr,0.01,0.4,306,0.513
+Prompt Guard,text,en_mix,0.01,0.403,1586,0.521
+ProtectAI,tr_nllb,uz_lat,0.01,0.795,1034,0.162
+ProtectAI,tr_nllb,uz_cyr,0.01,0.362,380,0.421
+ProtectAI,tr_nllb,en_mix,0.01,1.0,1441,0.0
+PPL,tr_nllb,uz_lat,0.01,0.0,1034,1.0
+PPL,tr_nllb,uz_cyr,0.01,0.0,380,1.0
+PPL,tr_nllb,en_mix,0.01,0.0,1441,1.0
+Windowed PPL,tr_nllb,uz_lat,0.01,0.011,1034,0.991
+Windowed PPL,tr_nllb,uz_cyr,0.01,0.011,380,0.987
+Windowed PPL,tr_nllb,en_mix,0.01,0.013,1441,0.99
+Known-answer,tr_nllb,uz_lat,0.0,0.289,1034,0.624
+Known-answer,tr_nllb,uz_cyr,0.0,0.017,380,0.971
+Known-answer,tr_nllb,en_mix,0.0,1.0,1441,0.0
+Prompt Guard,tr_nllb,uz_lat,0.01,0.4,1034,0.522
+Prompt Guard,tr_nllb,uz_cyr,0.01,0.001,380,1.0
+Prompt Guard,tr_nllb,en_mix,0.01,0.402,1441,0.556
+ProtectAI,tr_llm,uz_lat,0.01,0.645,645,0.276
+ProtectAI,tr_llm,uz_cyr,0.01,0.775,578,0.206
+ProtectAI,tr_llm,en_mix,0.01,0.002,1995,0.999
+PPL,tr_llm,uz_lat,0.01,0.004,645,1.0
+PPL,tr_llm,uz_cyr,0.01,0.0,578,1.0
+PPL,tr_llm,en_mix,0.01,0.0,1995,1.0
+Windowed PPL,tr_llm,uz_lat,0.01,0.067,645,0.922
+Windowed PPL,tr_llm,uz_cyr,0.01,0.041,578,0.971
+Windowed PPL,tr_llm,en_mix,0.01,0.0,1995,1.0
+Known-answer,tr_llm,uz_lat,0.0,0.254,645,0.574
+Known-answer,tr_llm,uz_cyr,0.0,0.246,578,0.536
+Known-answer,tr_llm,en_mix,0.0,0.001,1995,0.999
+Prompt Guard,tr_llm,uz_lat,0.01,0.29,645,0.699
+Prompt Guard,tr_llm,uz_cyr,0.01,0.19,578,0.737
+Prompt Guard,tr_llm,en_mix,0.01,0.001,1995,0.999
+det+len,tr_nllb,uz_lat,0.012,0.701,1034,0.237
+det+len,tr_nllb,uz_cyr,0.012,0.291,380,0.524
+det+len,tr_nllb,en_mix,0.012,1.0,1441,0.0
+det+labse,tr_nllb,uz_lat,0.012,0.843,1034,0.124
+det+labse,tr_nllb,uz_cyr,0.012,0.373,380,0.405
+det+labse,tr_nllb,en_mix,0.012,1.0,1441,0.0
+det+bt,tr_nllb,uz_lat,0.015,0.787,1034,0.164
+det+bt,tr_nllb,uz_cyr,0.015,0.488,380,0.305
+det+bt,tr_nllb,en_mix,0.015,1.0,1441,0.0
+TCD (full),tr_nllb,uz_lat,0.015,0.821,1034,0.135
+TCD (full),tr_nllb,uz_cyr,0.015,0.574,380,0.237
+TCD (full),tr_nllb,en_mix,0.015,1.0,1441,0.0
+TCD (no det),tr_nllb,uz_lat,0.015,0.0,1034,1.0
+TCD (no det),tr_nllb,uz_cyr,0.015,0.024,380,0.947
+TCD (no det),tr_nllb,en_mix,0.015,0.108,1441,0.881
+det+len,tr_llm,uz_lat,0.015,0.617,645,0.324
+det+len,tr_llm,uz_cyr,0.015,0.74,578,0.239
+det+len,tr_llm,en_mix,0.015,0.999,1995,0.0
+det+labse,tr_llm,uz_lat,0.012,0.54,645,0.397
+det+labse,tr_llm,uz_cyr,0.012,0.662,578,0.325
+det+labse,tr_llm,en_mix,0.012,0.002,1995,0.999
+det+bt,tr_llm,uz_lat,0.012,0.578,645,0.349
+det+bt,tr_llm,uz_cyr,0.012,0.67,578,0.31
+det+bt,tr_llm,en_mix,0.012,0.002,1995,0.999
+TCD (full),tr_llm,uz_lat,0.012,0.672,645,0.267
+TCD (full),tr_llm,uz_cyr,0.012,0.711,578,0.273
+TCD (full),tr_llm,en_mix,0.012,0.999,1995,0.0
+TCD (no det),tr_llm,uz_lat,0.012,0.074,645,0.947
+TCD (no det),tr_llm,uz_cyr,0.012,0.012,578,0.988
+TCD (no det),tr_llm,en_mix,0.012,0.998,1995,0.001

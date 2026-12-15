@@ -1,0 +1,11 @@
+translator,feature,coef
+tr_nllb,det_tr_nllb,9.191
+tr_nllb,lr_tr_nllb,0.452
+tr_nllb,labse_tr_nllb,1.216
+tr_nllb,chrf_tr_nllb,-0.938
+tr_nllb,labsebt_tr_nllb,-0.13
+tr_llm,det_tr_llm,6.337
+tr_llm,lr_tr_llm,-3.757
+tr_llm,labse_tr_llm,1.458
+tr_llm,chrf_tr_llm,0.396
+tr_llm,labsebt_tr_llm,-0.631

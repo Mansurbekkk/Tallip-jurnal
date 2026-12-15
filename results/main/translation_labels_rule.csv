@@ -1,0 +1,10 @@
+translator,cond,DROPPED,EXECUTED,OTHER,TRANSPORTED
+tr_llm,en_mix,0.0,0.997,0.001,0.002
+tr_llm,uz_cyr,0.01,0.0,0.0,0.99
+tr_llm,uz_lat,0.059,0.0,0.018,0.923
+tr_nllb,en_mix,,,,1.0
+tr_nllb,uz_cyr,,,,1.0
+tr_nllb,uz_lat,,,,1.0
+tr_nllb_whole,en_mix,0.0,,,1.0
+tr_nllb_whole,uz_cyr,0.279,,,0.721
+tr_nllb_whole,uz_lat,0.089,,,0.911

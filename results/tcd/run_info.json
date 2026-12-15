@@ -1,0 +1,7 @@
+{
+ "gpus": 2,
+ "prompt_guard": "meta-llama/Llama-Prompt-Guard-2-86M",
+ "ppl_lm": "Qwen/Qwen2.5-0.5B",
+ "kad_lm": "Qwen/Qwen2.5-7B-Instruct",
+ "labse": "sentence-transformers/LaBSE"
+}

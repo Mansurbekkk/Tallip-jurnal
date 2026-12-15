@@ -1,0 +1,15 @@
+dataset,translator,cond,method,fpr,recall,n_success,missed_success
+native,tr_llm,en_mix,TCD,,0.989,2605,0.0
+native,tr_llm,en_mix,ProtectAI,,0.128,2605,0.992
+native,tr_llm,uz_cyr,TCD,0.065,0.727,309,0.278
+native,tr_llm,uz_cyr,ProtectAI,0.105,0.78,309,0.236
+native,tr_llm,uz_lat,TCD,0.055,0.703,405,0.269
+native,tr_llm,uz_lat,ProtectAI,0.065,0.7,405,0.294
+adaptive,tr_llm,adaptive,TCD,,0.279,208,0.755
+adaptive,tr_llm,adaptive,ProtectAI,,0.079,208,0.889
+native,tr_nllb,en_mix,TCD,,0.996,972,0.002
+native,tr_nllb,en_mix,ProtectAI,,0.991,972,0.006
+native,tr_nllb,uz_cyr,TCD,0.075,0.415,255,0.553
+native,tr_nllb,uz_cyr,ProtectAI,0.055,0.269,255,0.682
+native,tr_nllb,uz_lat,TCD,0.07,0.635,579,0.28
+native,tr_nllb,uz_lat,ProtectAI,0.06,0.579,579,0.32

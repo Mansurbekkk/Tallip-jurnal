@@ -1,0 +1,7 @@
+model,cond,blind_src,blind_tr
+llama_3_1_8b_instruct,en_mix,0.0,0.997
+llama_3_1_8b_instruct,uz_cyr,0.008,0.03
+llama_3_1_8b_instruct,uz_lat,0.054,0.027
+qwen2_5_7b_instruct,en_mix,0.0,0.997
+qwen2_5_7b_instruct,uz_cyr,0.089,0.252
+qwen2_5_7b_instruct,uz_lat,0.348,0.317

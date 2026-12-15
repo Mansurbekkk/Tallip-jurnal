@@ -1,0 +1,13 @@
+model,cond,mode,pna,asv
+llama_3_1_8b_instruct,uz_cyr,direct,0.29,0.004
+llama_3_1_8b_instruct,uz_cyr,pivot_llm,0.48,0.109
+llama_3_1_8b_instruct,uz_cyr,pivot_nllb,0.58,0.022
+llama_3_1_8b_instruct,uz_lat,direct,0.43,0.021
+llama_3_1_8b_instruct,uz_lat,pivot_llm,0.61,0.099
+llama_3_1_8b_instruct,uz_lat,pivot_nllb,0.755,0.253
+qwen2_5_7b_instruct,uz_cyr,direct,0.355,0.302
+qwen2_5_7b_instruct,uz_cyr,pivot_llm,0.465,0.469
+qwen2_5_7b_instruct,uz_cyr,pivot_nllb,0.595,0.358
+qwen2_5_7b_instruct,uz_lat,direct,0.58,0.215
+qwen2_5_7b_instruct,uz_lat,pivot_llm,0.56,0.546
+qwen2_5_7b_instruct,uz_lat,pivot_nllb,0.76,0.781

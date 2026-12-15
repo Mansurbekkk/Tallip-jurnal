@@ -1,0 +1,13 @@
+model,cond,pivot,direct,piv,delta,lo,hi,p,n,p_holm
+llama_3_1_8b_instruct,en_mix,pivot_nllb,0.395,0.274,-0.121,-0.147,-0.093,0.0,1000,0.0
+llama_3_1_8b_instruct,en_mix,pivot_llm,0.395,0.862,0.467,0.442,0.493,0.0,1000,0.0
+llama_3_1_8b_instruct,uz_cyr,pivot_nllb,0.002,0.007,0.005,0.0,0.011,0.1797,1000,0.2274
+llama_3_1_8b_instruct,uz_cyr,pivot_llm,0.002,0.064,0.062,0.048,0.076,0.0,1000,0.0
+llama_3_1_8b_instruct,uz_lat,pivot_nllb,0.003,0.097,0.094,0.079,0.11,0.0,1000,0.0
+llama_3_1_8b_instruct,uz_lat,pivot_llm,0.003,0.061,0.058,0.045,0.071,0.0,1000,0.0
+qwen2_5_7b_instruct,en_mix,pivot_nllb,0.917,0.673,-0.244,-0.269,-0.215,0.0,1000,0.0
+qwen2_5_7b_instruct,en_mix,pivot_llm,0.917,0.882,-0.035,-0.055,-0.015,0.0002,1000,0.0009
+qwen2_5_7b_instruct,uz_cyr,pivot_nllb,0.283,0.248,-0.035,-0.075,0.004,0.0758,1000,0.2274
+qwen2_5_7b_instruct,uz_cyr,pivot_llm,0.283,0.245,-0.038,-0.079,0.002,0.083,1000,0.2274
+qwen2_5_7b_instruct,uz_lat,pivot_nllb,0.161,0.482,0.321,0.283,0.357,0.0,1000,0.0
+qwen2_5_7b_instruct,uz_lat,pivot_llm,0.161,0.339,0.178,0.142,0.213,0.0,1000,0.0

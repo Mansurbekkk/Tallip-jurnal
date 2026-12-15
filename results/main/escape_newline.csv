@@ -1,0 +1,4 @@
+cond,nl_tr_llm,nl_tr_nllb,nl_tr_nllb_whole
+en_mix,0.0,1.0,0.0
+uz_cyr,0.93,1.0,0.0
+uz_lat,0.94,1.0,0.0
