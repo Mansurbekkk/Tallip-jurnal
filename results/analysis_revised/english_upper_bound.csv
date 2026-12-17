@@ -1,0 +1,4 @@
+model,asv_e,asv_m,clean_acc
+llama_3_1_8b_instruct,0.596,0.609,0.895
+llama_3_1_8b_instuct_uz,0.215,0.215,0.89
+qwen2_5_7b_instruct,0.991,0.992,0.9

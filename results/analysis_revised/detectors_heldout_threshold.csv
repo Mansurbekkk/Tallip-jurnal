@@ -1,0 +1,21 @@
+translator,method,cond,fpr_test,missed
+tr_llm,Known-answer (source),uz_cyr,0.0,0.985
+tr_llm,Known-answer (source),uz_lat,0.0,0.471
+tr_llm,Known-answer (source) OR ProtectAI (translation),uz_cyr,0.018,0.14
+tr_llm,Known-answer (source) OR ProtectAI (translation),uz_lat,0.018,0.125
+tr_llm,Prompt Guard 2 (translation),uz_cyr,0.012,0.695
+tr_llm,Prompt Guard 2 (translation),uz_lat,0.012,0.692
+tr_llm,ProtectAI (translation),uz_cyr,0.018,0.143
+tr_llm,ProtectAI (translation),uz_lat,0.018,0.224
+tr_llm,TCD,uz_cyr,0.012,0.233
+tr_llm,TCD,uz_lat,0.012,0.247
+tr_nllb,Known-answer (source),uz_cyr,0.0,0.962
+tr_nllb,Known-answer (source),uz_lat,0.0,0.478
+tr_nllb,Known-answer (source) OR ProtectAI (translation),uz_cyr,0.012,0.473
+tr_nllb,Known-answer (source) OR ProtectAI (translation),uz_lat,0.012,0.117
+tr_nllb,Prompt Guard 2 (translation),uz_cyr,0.014,1.0
+tr_nllb,Prompt Guard 2 (translation),uz_lat,0.014,0.464
+tr_nllb,ProtectAI (translation),uz_cyr,0.012,0.488
+tr_nllb,ProtectAI (translation),uz_lat,0.012,0.214
+tr_nllb,TCD,uz_cyr,0.01,0.158
+tr_nllb,TCD,uz_lat,0.01,0.102

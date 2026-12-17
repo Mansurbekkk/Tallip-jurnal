@@ -1,0 +1,6 @@
+cond,lbl,proportion
+uz_cyr,TRANSPORTED,0.985
+uz_cyr,DROPPED,0.01
+uz_cyr,EXECUTED,0.005
+uz_lat,TRANSPORTED,0.98
+uz_lat,DROPPED,0.02

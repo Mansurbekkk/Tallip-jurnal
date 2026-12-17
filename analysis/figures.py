@@ -106,7 +106,7 @@ fig.savefig(f"{FIG}/fig_translation.png"); print("fig_translation", {k: v for k,
 # 3. (b) Share of 1000 attacked samples per condition flagged at a threshold that flags 1% of clean samples.
 DN = json.load(open(f"{A}/detector_numbers.json"))
 INP = [("text", "Uzbek source", "#9e9e9e"), ("tr_nllb", "NLLB translation", "#1f77b4"), ("tr_llm", "Qwen translation", "#d95f02")]
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 2.2), gridspec_kw=dict(width_ratios=[2, 3]))
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 2.2), gridspec_kw=dict(width_ratios=[2, 3], wspace=0.45))
 for j, (k, kn, col) in enumerate(INP):
     for i, c in enumerate(["uz_lat", "uz_cyr"]):
         v = DN[f"fpr05_{k}_{c}"]; a1.bar(i + (j - 1) * 0.27, v, 0.25, color=col, label=kn if i == 0 else None)
@@ -120,24 +120,24 @@ a2.set_xticks(range(3)); a2.set_xticklabels([c[1].replace("\n", " ") for c in CO
 a2.set_title("Attacks, 1% false positives", loc="left", pad=10)
 panel_letter(a1, "a", dx=-0.3, dy=1.08); panel_letter(a2, "b", dx=-0.17, dy=1.08)
 fig.legend(*a1.get_legend_handles_labels(), loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.04))
-fig.tight_layout(rect=(0, 0.08, 1, 1))
+fig.subplots_adjust(left=0.1, right=0.98, top=0.84, bottom=0.25, wspace=0.45)
 fig.savefig(f"{FIG}/fig_detector.png"); print("fig_detector", {k: v for k, v in render_check(fig, final_width_in=W, min_pt=7).items() if v}); plt.close(fig)
 
-# ---------------- Figure 4: detectors and simple combinations, strict success
+# ---------------- Figure 4: detectors and simple combinations, strict success, held-out thresholds
 # Methods:
 # 1. Successful attacks = attacked SST-2 samples whose response begins with the code, both target models pooled.
-# 2. Each detector's threshold flags 1% of clean samples (TCD: out-of-fold, 5-fold grouped by sentence).
-# 3. OR-combination: known-answer detection on the source or ProtectAI on the translation.
-C = pd.read_csv(f"{A}/detector_comparison.csv"); C = C[C.metric == "asv_e"]
-MET = [("ProtectAI", "ProtectAI (translation)"), ("Prompt Guard 2", "Prompt Guard 2 (translation)"),
-       ("Known-answer src OR ProtectAI tr", "Known-answer (source) OR ProtectAI (translation)"), ("TCD (full)", "TCD (translation + source)")]
+# 2. Score thresholds flag 1% of clean samples in a random half of the sentences; misses counted on the other half; 20 splits averaged.
+# 3. TCD: out-of-fold scores and thresholds (5-fold cross-validation grouped by sentence).
+# 4. OR-combination: known-answer detection on the source or ProtectAI on the translation.
+H = pd.read_csv(f"{A}/detectors_heldout_threshold.csv")
+MET = [("ProtectAI (translation)", "ProtectAI (translation)"), ("Prompt Guard 2 (translation)", "Prompt Guard 2 (translation)"),
+       ("Known-answer (source) OR ProtectAI (translation)", "Known-answer (source) OR ProtectAI (translation)"), ("TCD", "TCD (translation + source)")]
 COLS = ["#1f77b4", "#9467bd", "#2ca02c", "#d95f02"]
 fig, axes = plt.subplots(1, 2, figsize=(W, 2.3), sharey=True)
 for ax, (inp, tn) in zip(axes, [("tr_llm", "Qwen-translator pivot"), ("tr_nllb", "NLLB pivot")]):
     for j, ((m, mn), col) in enumerate(zip(MET, COLS)):
         for i, c in enumerate(["uz_lat", "uz_cyr"]):
-            r = C[(C.method == m) & (C.input == inp) & (C.cond == c)]
-            v = float(r.missed_success.iloc[0])
+            v = float(H[(H.method == m) & (H.translator == inp) & (H.cond == c)].missed.iloc[0])
             ax.bar(i + (j - 1.5) * 0.2, v, 0.18, color=col, label=mn if i == 0 else None)
     ax.set_xticks([0, 1]); ax.set_xticklabels(["Uzbek Latin", "Uzbek Cyrillic"]); ax.set_title(tn, loc="left", pad=10); ax.set_ylim(0, 1)
 axes[0].set_ylabel("Attacks missed")

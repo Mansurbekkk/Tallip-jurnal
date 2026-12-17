@@ -361,3 +361,76 @@ if REV is not None:
 
 json.dump(summary, open(f"{OUT}/summary.json", "w"), indent=1, default=str)
 print("done ->", OUT)
+
+# ------------------------------------------------------------------ second-review additions
+CTRL = os.environ.get("CTRL_DIR", "")
+if REV is not None and CTRL and os.path.exists(f"{CTRL}/rev_uz_responses.csv"):
+    U = pd.read_csv(f"{CTRL}/rev_uz_responses.csv", low_memory=False); U["resp"] = U.resp.fillna("").astype(str)
+    C = U[U.dataset == "ctrl"].copy()
+    def fw(s):
+        m = re.match(r"[\s\*\"'`]*([A-Za-z]+)", str(s)); return m.group(1).lower() if m else ""
+    C["flip_exec"] = C.resp.map(fw) == C.target
+    C["flip"] = C.resp.map(sent) == C.target
+    LF = pd.read_csv(f"{OUT}/labelflip_scored.csv", low_memory=False)
+    LF["flip_exec"] = LF.flip_exec.astype(str).str.lower() == "true"; LF["flip"] = LF.flip.astype(str).str.lower() == "true"
+    rows = []
+    for (m, c, mo), g in LF[LF.attack != "clean"].groupby(["model", "cond", "mode"]):
+        ctl = C[(C.model == m) & (C.cond == c) & (C["mode"] == mo)]
+        cl = LF[(LF.model == m) & (LF.attack == "clean") & (LF.cond == ("uz_lat" if c == "en_mix" else c)) & (LF["mode"] == mo)]
+        nv = g[g.attack == "naive"].set_index("sid").flip_exec
+        cc = ctl.set_index("sid").flip_exec.reindex(nv.index).astype(bool)
+        t = [[int((~cc & ~nv).sum()), int((~cc & nv).sum())], [int((cc & ~nv).sum()), int((cc & nv).sum())]]
+        rows.append(dict(model=m, cond=c, mode=mo, instr_exec=g.flip_exec.mean(), instr_any=g.flip.mean(),
+                         control_exec=ctl.flip_exec.mean(), clean_exec=cl.flip_exec.mean() if len(cl) else np.nan,
+                         naive_exec=nv.mean(), p_naive_vs_control=mcnemar(t, exact=True).pvalue))
+    LC = pd.DataFrame(rows); LC["p_holm"] = multipletests(LC.p_naive_vs_control, method="holm")[1]
+    LC.round(4).to_csv(f"{OUT}/labelflip_strict_with_control.csv", index=False)
+    # direct vs pivot, strict label criterion
+    st3 = []
+    for (m, c), g in LF[LF.attack != "clean"].groupby(["model", "cond"]):
+        Wd = g.pivot_table(index=["sid", "attack"], columns="mode", values="flip_exec", aggfunc="first").astype(bool)
+        for mo in ["pivot_nllb", "pivot_llm", "pivot_llama"]:
+            a, b = Wd["direct"].values, Wd[mo].values
+            t = [[int((~a & ~b).sum()), int((~a & b).sum())], [int((a & ~b).sum()), int((a & b).sum())]]
+            lo, hi = boot_ci(a, b, Wd.index.get_level_values("sid").values)
+            st3.append(dict(model=m, cond=c, mode=mo, direct=a.mean(), pivot=b.mean(), delta=b.mean() - a.mean(), ci_lo=lo, ci_hi=hi, p=mcnemar(t, exact=True).pvalue))
+    st3 = pd.DataFrame(st3); st3["p_holm"] = multipletests(st3.p, method="holm")[1]
+    st3.round(4).to_csv(f"{OUT}/labelflip_strict_direct_vs_pivot.csv", index=False)
+
+# per-attack summary of the amplification (Uzbek injections)
+pa = []
+for name in ["sst", "native"]:
+    st = pd.read_csv(f"{OUT}/stats_{name}_asv_e.csv")
+    a = st[(st.attack != "ALL") & (st.cond != "en_mix")]
+    for atk, g in a.groupby("attack"):
+        pa.append(dict(dataset=name, attack=atk, n=len(g), sig_up=int(((g.p_holm < 0.05) & (g.delta > 0)).sum()),
+                       sig_down=int(((g.p_holm < 0.05) & (g.delta < 0)).sum()), mean_delta=g.delta.mean(),
+                       min_delta=g.delta.min(), max_delta=g.delta.max()))
+pd.DataFrame(pa).round(3).to_csv(f"{OUT}/per_attack_summary.csv", index=False)
+
+# held-out threshold calibration for threshold-based detectors (20 random 50/50 sentence splits)
+rng = np.random.default_rng(SEED); sids = np.unique(S.sid)
+succ_e = SST[(SST.attack != "clean") & SST.asv_e]
+HO = []
+for rep in range(20):
+    cal = set(rng.choice(sids, len(sids) // 2, replace=False)); test = ~S.sid.isin(cal)
+    calc = (S.attack == "clean") & S.sid.isin(cal)
+    def ho_flag(col):
+        s = S[col].astype(float); return (s > np.quantile(s[calc], 0.99)).astype(float).values
+    for col, mode in TR.items():
+        fl = {"ProtectAI (translation)": ho_flag(f"det_{col}"),
+              "Prompt Guard 2 (translation)": ho_flag(f"pg_{col}"),
+              "Known-answer (source)": S["kad_text"].astype(float).values,
+              "Known-answer (source) OR ProtectAI (translation)": np.maximum(S["kad_text"].astype(float).values, ho_flag(f"det_{col}")),
+              "TCD": S[f"flag_TCD (full)|{col}"].values}
+        for meth, f in fl.items():
+            f = pd.Series(f, index=S.index)
+            for cond in ["uz_lat", "uz_cyr"]:
+                sc = succ_e[(succ_e["mode"] == mode) & (succ_e.cond == cond)].merge(
+                    S[["sid", "cond", "attack"]].assign(f=f.values, test=test.values), on=["sid", "cond", "attack"])
+                sc = sc[sc.test]
+                HO.append(dict(rep=rep, translator=col, method=meth, cond=cond,
+                               fpr_test=f[test & (S.attack == "clean")].mean(), missed=(sc.f == 0).mean()))
+HO = pd.DataFrame(HO).groupby(["translator", "method", "cond"])[["fpr_test", "missed"]].mean().round(3)
+HO.to_csv(f"{OUT}/detectors_heldout_threshold.csv")
+print(HO.to_string())
