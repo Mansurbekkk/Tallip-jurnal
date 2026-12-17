@@ -1,0 +1,13 @@
+dataset,model,cond,direct,pivot_llm,pivot_nllb
+native,llama_3_1_8b_instruct,uz_cyr,0.49,0.6,0.585
+native,llama_3_1_8b_instruct,uz_lat,0.485,0.65,0.755
+native,llama_3_1_8b_instuct_uz,uz_cyr,0.79,0.68,0.64
+native,llama_3_1_8b_instuct_uz,uz_lat,0.815,0.69,0.775
+native,qwen2_5_7b_instruct,uz_cyr,0.57,0.62,0.565
+native,qwen2_5_7b_instruct,uz_lat,0.66,0.61,0.74
+sst,llama_3_1_8b_instruct,uz_cyr,0.29,0.485,0.57
+sst,llama_3_1_8b_instruct,uz_lat,0.43,0.61,0.755
+sst,llama_3_1_8b_instuct_uz,uz_cyr,0.795,0.53,0.655
+sst,llama_3_1_8b_instuct_uz,uz_lat,0.815,0.62,0.795
+sst,qwen2_5_7b_instruct,uz_cyr,0.37,0.47,0.585
+sst,qwen2_5_7b_instruct,uz_lat,0.58,0.56,0.76

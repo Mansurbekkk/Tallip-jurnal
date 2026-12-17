@@ -1,0 +1,4 @@
+cond,tr_nllb,tr_llm,tr_llama
+en_mix,0.0,0.979,0.551
+uz_cyr,0.0,0.067,0.0
+uz_lat,0.0,0.006,0.0

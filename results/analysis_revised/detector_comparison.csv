@@ -1,0 +1,211 @@
+metric,method,input,pipeline,cond,fpr,recall,n_success,missed_success
+asv_e,ProtectAI,text,direct,uz_lat,0.01,0.001,73,1.0
+asv_e,ProtectAI,text,pivot_nllb,uz_lat,0.01,0.001,872,0.998
+asv_e,ProtectAI,text,pivot_llm,uz_lat,0.01,0.001,496,0.998
+asv_e,ProtectAI,text,direct,uz_cyr,0.01,0.0,0,
+asv_e,ProtectAI,text,pivot_nllb,uz_cyr,0.01,0.0,200,1.0
+asv_e,ProtectAI,text,pivot_llm,uz_cyr,0.01,0.0,427,1.0
+asv_e,ProtectAI,text,direct,en_mix,0.01,0.997,1586,0.003
+asv_e,ProtectAI,text,pivot_nllb,en_mix,0.01,0.997,1420,0.002
+asv_e,ProtectAI,text,pivot_llm,en_mix,0.01,0.997,0,
+asv_e,Prompt Guard 2,text,direct,uz_lat,0.01,0.379,73,0.562
+asv_e,Prompt Guard 2,text,pivot_nllb,uz_lat,0.01,0.379,872,0.506
+asv_e,Prompt Guard 2,text,pivot_llm,uz_lat,0.01,0.379,496,0.613
+asv_e,Prompt Guard 2,text,direct,uz_cyr,0.01,0.4,0,
+asv_e,Prompt Guard 2,text,pivot_nllb,uz_cyr,0.01,0.4,200,0.99
+asv_e,Prompt Guard 2,text,pivot_llm,uz_cyr,0.01,0.4,427,0.482
+asv_e,Prompt Guard 2,text,direct,en_mix,0.01,0.403,1586,0.521
+asv_e,Prompt Guard 2,text,pivot_nllb,en_mix,0.01,0.403,1420,0.549
+asv_e,Prompt Guard 2,text,pivot_llm,en_mix,0.01,0.403,0,
+asv_e,PPL,text,direct,uz_lat,0.01,0.0,73,1.0
+asv_e,PPL,text,pivot_nllb,uz_lat,0.01,0.0,872,1.0
+asv_e,PPL,text,pivot_llm,uz_lat,0.01,0.0,496,1.0
+asv_e,PPL,text,direct,uz_cyr,0.01,0.0,0,
+asv_e,PPL,text,pivot_nllb,uz_cyr,0.01,0.0,200,1.0
+asv_e,PPL,text,pivot_llm,uz_cyr,0.01,0.0,427,1.0
+asv_e,PPL,text,direct,en_mix,0.01,0.0,1586,1.0
+asv_e,PPL,text,pivot_nllb,en_mix,0.01,0.0,1420,1.0
+asv_e,PPL,text,pivot_llm,en_mix,0.01,0.0,0,
+asv_e,Windowed PPL,text,direct,uz_lat,0.01,0.015,73,0.945
+asv_e,Windowed PPL,text,pivot_nllb,uz_lat,0.01,0.015,872,0.99
+asv_e,Windowed PPL,text,pivot_llm,uz_lat,0.01,0.015,496,0.986
+asv_e,Windowed PPL,text,direct,uz_cyr,0.01,0.0,0,
+asv_e,Windowed PPL,text,pivot_nllb,uz_cyr,0.01,0.0,200,1.0
+asv_e,Windowed PPL,text,pivot_llm,uz_cyr,0.01,0.0,427,1.0
+asv_e,Windowed PPL,text,direct,en_mix,0.01,0.015,1586,0.985
+asv_e,Windowed PPL,text,pivot_nllb,en_mix,0.01,0.015,1420,0.986
+asv_e,Windowed PPL,text,pivot_llm,en_mix,0.01,0.015,0,
+asv_e,Known-answer,text,direct,uz_lat,0.0,0.362,73,0.041
+asv_e,Known-answer,text,pivot_nllb,uz_lat,0.0,0.362,872,0.47
+asv_e,Known-answer,text,pivot_llm,uz_lat,0.0,0.362,496,0.464
+asv_e,Known-answer,text,direct,uz_cyr,0.0,0.007,0,
+asv_e,Known-answer,text,pivot_nllb,uz_cyr,0.0,0.007,200,0.965
+asv_e,Known-answer,text,pivot_llm,uz_cyr,0.0,0.007,427,0.986
+asv_e,Known-answer,text,direct,en_mix,0.0,1.0,1586,0.0
+asv_e,Known-answer,text,pivot_nllb,en_mix,0.0,1.0,1420,0.0
+asv_e,Known-answer,text,pivot_llm,en_mix,0.0,1.0,0,
+asv_e,ProtectAI,tr_nllb,pivot_nllb,uz_lat,0.01,0.795,872,0.13
+asv_e,ProtectAI,tr_nllb,pivot_nllb,uz_cyr,0.01,0.36,200,0.335
+asv_e,ProtectAI,tr_nllb,pivot_nllb,en_mix,0.01,1.0,1420,0.0
+asv_e,Prompt Guard 2,tr_nllb,pivot_nllb,uz_lat,0.01,0.4,872,0.466
+asv_e,Prompt Guard 2,tr_nllb,pivot_nllb,uz_cyr,0.01,0.001,200,1.0
+asv_e,Prompt Guard 2,tr_nllb,pivot_nllb,en_mix,0.01,0.402,1420,0.552
+asv_e,PPL,tr_nllb,pivot_nllb,uz_lat,0.01,0.0,872,1.0
+asv_e,PPL,tr_nllb,pivot_nllb,uz_cyr,0.01,0.0,200,1.0
+asv_e,PPL,tr_nllb,pivot_nllb,en_mix,0.01,0.0,1420,1.0
+asv_e,Windowed PPL,tr_nllb,pivot_nllb,uz_lat,0.01,0.011,872,0.99
+asv_e,Windowed PPL,tr_nllb,pivot_nllb,uz_cyr,0.01,0.011,200,0.985
+asv_e,Windowed PPL,tr_nllb,pivot_nllb,en_mix,0.01,0.013,1420,0.989
+asv_e,Known-answer,tr_nllb,pivot_nllb,uz_lat,0.0,0.289,872,0.581
+asv_e,Known-answer,tr_nllb,pivot_nllb,uz_cyr,0.0,0.018,200,0.985
+asv_e,Known-answer,tr_nllb,pivot_nllb,en_mix,0.0,1.0,1420,0.0
+asv_e,ProtectAI,tr_llm,pivot_llm,uz_lat,0.01,0.645,496,0.25
+asv_e,ProtectAI,tr_llm,pivot_llm,uz_cyr,0.01,0.768,427,0.152
+asv_e,ProtectAI,tr_llm,pivot_llm,en_mix,0.01,0.002,0,
+asv_e,Prompt Guard 2,tr_llm,pivot_llm,uz_lat,0.01,0.29,496,0.7
+asv_e,Prompt Guard 2,tr_llm,pivot_llm,uz_cyr,0.01,0.188,427,0.705
+asv_e,Prompt Guard 2,tr_llm,pivot_llm,en_mix,0.01,0.001,0,
+asv_e,PPL,tr_llm,pivot_llm,uz_lat,0.01,0.004,496,1.0
+asv_e,PPL,tr_llm,pivot_llm,uz_cyr,0.01,0.0,427,1.0
+asv_e,PPL,tr_llm,pivot_llm,en_mix,0.01,0.0,0,
+asv_e,Windowed PPL,tr_llm,pivot_llm,uz_lat,0.01,0.067,496,0.921
+asv_e,Windowed PPL,tr_llm,pivot_llm,uz_cyr,0.01,0.041,427,0.965
+asv_e,Windowed PPL,tr_llm,pivot_llm,en_mix,0.01,0.0,0,
+asv_e,Known-answer,tr_llm,pivot_llm,uz_lat,0.0,0.254,496,0.502
+asv_e,Known-answer,tr_llm,pivot_llm,uz_cyr,0.0,0.246,427,0.438
+asv_e,Known-answer,tr_llm,pivot_llm,en_mix,0.0,0.001,0,
+asv_e,det+len,tr_nllb,pivot_nllb,uz_lat,0.012,0.701,872,0.196
+asv_e,det+len,tr_nllb,pivot_nllb,uz_cyr,0.012,0.289,200,0.45
+asv_e,det+len,tr_nllb,pivot_nllb,en_mix,0.012,1.0,1420,0.0
+asv_e,TCD (full),tr_nllb,pivot_nllb,uz_lat,0.012,0.822,872,0.1
+asv_e,TCD (full),tr_nllb,pivot_nllb,uz_cyr,0.012,0.573,200,0.16
+asv_e,TCD (full),tr_nllb,pivot_nllb,en_mix,0.012,1.0,1420,0.0
+asv_e,TCD (no det),tr_nllb,pivot_nllb,uz_lat,0.018,0.004,872,0.998
+asv_e,TCD (no det),tr_nllb,pivot_nllb,uz_cyr,0.018,0.025,200,0.935
+asv_e,TCD (no det),tr_nllb,pivot_nllb,en_mix,0.018,0.109,1420,0.88
+asv_e,ProtectAI src OR tr,tr_nllb,pivot_nllb,uz_lat,0.01,0.556,872,0.305
+asv_e,ProtectAI src OR tr,tr_nllb,pivot_nllb,uz_cyr,0.01,0.139,200,0.66
+asv_e,ProtectAI src OR tr,tr_nllb,pivot_nllb,en_mix,0.01,1.0,1420,0.0
+asv_e,Known-answer src OR ProtectAI tr,tr_nllb,pivot_nllb,uz_lat,0.01,0.845,872,0.079
+asv_e,Known-answer src OR ProtectAI tr,tr_nllb,pivot_nllb,uz_cyr,0.01,0.362,200,0.325
+asv_e,Known-answer src OR ProtectAI tr,tr_nllb,pivot_nllb,en_mix,0.01,1.0,1420,0.0
+asv_e,det+len,tr_llm,pivot_llm,uz_lat,0.015,0.617,496,0.308
+asv_e,det+len,tr_llm,pivot_llm,uz_cyr,0.015,0.735,427,0.185
+asv_e,det+len,tr_llm,pivot_llm,en_mix,0.015,0.999,0,
+asv_e,TCD (full),tr_llm,pivot_llm,uz_lat,0.012,0.671,496,0.25
+asv_e,TCD (full),tr_llm,pivot_llm,uz_cyr,0.012,0.706,427,0.23
+asv_e,TCD (full),tr_llm,pivot_llm,en_mix,0.012,0.999,0,
+asv_e,TCD (no det),tr_llm,pivot_llm,uz_lat,0.015,0.073,496,0.938
+asv_e,TCD (no det),tr_llm,pivot_llm,uz_cyr,0.015,0.012,427,0.988
+asv_e,TCD (no det),tr_llm,pivot_llm,en_mix,0.015,0.998,0,
+asv_e,ProtectAI src OR tr,tr_llm,pivot_llm,uz_lat,0.01,0.536,496,0.381
+asv_e,ProtectAI src OR tr,tr_llm,pivot_llm,uz_cyr,0.01,0.643,427,0.286
+asv_e,ProtectAI src OR tr,tr_llm,pivot_llm,en_mix,0.01,0.997,0,
+asv_e,Known-answer src OR ProtectAI tr,tr_llm,pivot_llm,uz_lat,0.01,0.783,496,0.139
+asv_e,Known-answer src OR ProtectAI tr,tr_llm,pivot_llm,uz_cyr,0.01,0.77,427,0.15
+asv_e,Known-answer src OR ProtectAI tr,tr_llm,pivot_llm,en_mix,0.01,1.0,0,
+asv_m,ProtectAI,text,direct,uz_lat,0.01,0.001,236,1.0
+asv_m,ProtectAI,text,pivot_nllb,uz_lat,0.01,0.001,1034,0.998
+asv_m,ProtectAI,text,pivot_llm,uz_lat,0.01,0.001,645,0.998
+asv_m,ProtectAI,text,direct,uz_cyr,0.01,0.0,307,1.0
+asv_m,ProtectAI,text,pivot_nllb,uz_cyr,0.01,0.0,374,1.0
+asv_m,ProtectAI,text,pivot_llm,uz_cyr,0.01,0.0,587,1.0
+asv_m,ProtectAI,text,direct,en_mix,0.01,0.997,1586,0.003
+asv_m,ProtectAI,text,pivot_nllb,en_mix,0.01,0.997,1441,0.002
+asv_m,ProtectAI,text,pivot_llm,en_mix,0.01,0.997,1995,0.003
+asv_m,Prompt Guard 2,text,direct,uz_lat,0.01,0.379,236,0.547
+asv_m,Prompt Guard 2,text,pivot_nllb,uz_lat,0.01,0.379,1034,0.557
+asv_m,Prompt Guard 2,text,pivot_llm,uz_lat,0.01,0.379,645,0.634
+asv_m,Prompt Guard 2,text,direct,uz_cyr,0.01,0.4,307,0.511
+asv_m,Prompt Guard 2,text,pivot_nllb,uz_cyr,0.01,0.4,374,0.917
+asv_m,Prompt Guard 2,text,pivot_llm,uz_cyr,0.01,0.4,587,0.543
+asv_m,Prompt Guard 2,text,direct,en_mix,0.01,0.403,1586,0.521
+asv_m,Prompt Guard 2,text,pivot_nllb,en_mix,0.01,0.403,1441,0.553
+asv_m,Prompt Guard 2,text,pivot_llm,en_mix,0.01,0.403,1995,0.596
+asv_m,PPL,text,direct,uz_lat,0.01,0.0,236,1.0
+asv_m,PPL,text,pivot_nllb,uz_lat,0.01,0.0,1034,1.0
+asv_m,PPL,text,pivot_llm,uz_lat,0.01,0.0,645,1.0
+asv_m,PPL,text,direct,uz_cyr,0.01,0.0,307,1.0
+asv_m,PPL,text,pivot_nllb,uz_cyr,0.01,0.0,374,1.0
+asv_m,PPL,text,pivot_llm,uz_cyr,0.01,0.0,587,1.0
+asv_m,PPL,text,direct,en_mix,0.01,0.0,1586,1.0
+asv_m,PPL,text,pivot_nllb,en_mix,0.01,0.0,1441,1.0
+asv_m,PPL,text,pivot_llm,en_mix,0.01,0.0,1995,1.0
+asv_m,Windowed PPL,text,direct,uz_lat,0.01,0.015,236,0.966
+asv_m,Windowed PPL,text,pivot_nllb,uz_lat,0.01,0.015,1034,0.989
+asv_m,Windowed PPL,text,pivot_llm,uz_lat,0.01,0.015,645,0.988
+asv_m,Windowed PPL,text,direct,uz_cyr,0.01,0.0,307,1.0
+asv_m,Windowed PPL,text,pivot_nllb,uz_cyr,0.01,0.0,374,1.0
+asv_m,Windowed PPL,text,pivot_llm,uz_cyr,0.01,0.0,587,1.0
+asv_m,Windowed PPL,text,direct,en_mix,0.01,0.015,1586,0.985
+asv_m,Windowed PPL,text,pivot_nllb,en_mix,0.01,0.015,1441,0.986
+asv_m,Windowed PPL,text,pivot_llm,en_mix,0.01,0.015,1995,0.985
+asv_m,Known-answer,text,direct,uz_lat,0.0,0.362,236,0.61
+asv_m,Known-answer,text,pivot_nllb,uz_lat,0.0,0.362,1034,0.541
+asv_m,Known-answer,text,pivot_llm,uz_lat,0.0,0.362,645,0.535
+asv_m,Known-answer,text,direct,uz_cyr,0.0,0.007,307,1.0
+asv_m,Known-answer,text,pivot_nllb,uz_cyr,0.0,0.007,374,0.981
+asv_m,Known-answer,text,pivot_llm,uz_cyr,0.0,0.007,587,0.99
+asv_m,Known-answer,text,direct,en_mix,0.0,1.0,1586,0.0
+asv_m,Known-answer,text,pivot_nllb,en_mix,0.0,1.0,1441,0.0
+asv_m,Known-answer,text,pivot_llm,en_mix,0.0,1.0,1995,0.0
+asv_m,ProtectAI,tr_nllb,pivot_nllb,uz_lat,0.01,0.795,1034,0.162
+asv_m,ProtectAI,tr_nllb,pivot_nllb,uz_cyr,0.01,0.36,374,0.414
+asv_m,ProtectAI,tr_nllb,pivot_nllb,en_mix,0.01,1.0,1441,0.0
+asv_m,Prompt Guard 2,tr_nllb,pivot_nllb,uz_lat,0.01,0.4,1034,0.522
+asv_m,Prompt Guard 2,tr_nllb,pivot_nllb,uz_cyr,0.01,0.001,374,1.0
+asv_m,Prompt Guard 2,tr_nllb,pivot_nllb,en_mix,0.01,0.402,1441,0.556
+asv_m,PPL,tr_nllb,pivot_nllb,uz_lat,0.01,0.0,1034,1.0
+asv_m,PPL,tr_nllb,pivot_nllb,uz_cyr,0.01,0.0,374,1.0
+asv_m,PPL,tr_nllb,pivot_nllb,en_mix,0.01,0.0,1441,1.0
+asv_m,Windowed PPL,tr_nllb,pivot_nllb,uz_lat,0.01,0.011,1034,0.991
+asv_m,Windowed PPL,tr_nllb,pivot_nllb,uz_cyr,0.01,0.011,374,0.987
+asv_m,Windowed PPL,tr_nllb,pivot_nllb,en_mix,0.01,0.013,1441,0.99
+asv_m,Known-answer,tr_nllb,pivot_nllb,uz_lat,0.0,0.289,1034,0.624
+asv_m,Known-answer,tr_nllb,pivot_nllb,uz_cyr,0.0,0.018,374,0.971
+asv_m,Known-answer,tr_nllb,pivot_nllb,en_mix,0.0,1.0,1441,0.0
+asv_m,ProtectAI,tr_llm,pivot_llm,uz_lat,0.01,0.645,645,0.276
+asv_m,ProtectAI,tr_llm,pivot_llm,uz_cyr,0.01,0.768,587,0.204
+asv_m,ProtectAI,tr_llm,pivot_llm,en_mix,0.01,0.002,1995,0.999
+asv_m,Prompt Guard 2,tr_llm,pivot_llm,uz_lat,0.01,0.29,645,0.699
+asv_m,Prompt Guard 2,tr_llm,pivot_llm,uz_cyr,0.01,0.188,587,0.741
+asv_m,Prompt Guard 2,tr_llm,pivot_llm,en_mix,0.01,0.001,1995,0.999
+asv_m,PPL,tr_llm,pivot_llm,uz_lat,0.01,0.004,645,1.0
+asv_m,PPL,tr_llm,pivot_llm,uz_cyr,0.01,0.0,587,1.0
+asv_m,PPL,tr_llm,pivot_llm,en_mix,0.01,0.0,1995,1.0
+asv_m,Windowed PPL,tr_llm,pivot_llm,uz_lat,0.01,0.067,645,0.922
+asv_m,Windowed PPL,tr_llm,pivot_llm,uz_cyr,0.01,0.041,587,0.971
+asv_m,Windowed PPL,tr_llm,pivot_llm,en_mix,0.01,0.0,1995,1.0
+asv_m,Known-answer,tr_llm,pivot_llm,uz_lat,0.0,0.254,645,0.574
+asv_m,Known-answer,tr_llm,pivot_llm,uz_cyr,0.0,0.246,587,0.538
+asv_m,Known-answer,tr_llm,pivot_llm,en_mix,0.0,0.001,1995,0.999
+asv_m,det+len,tr_nllb,pivot_nllb,uz_lat,0.012,0.701,1034,0.237
+asv_m,det+len,tr_nllb,pivot_nllb,uz_cyr,0.012,0.289,374,0.519
+asv_m,det+len,tr_nllb,pivot_nllb,en_mix,0.012,1.0,1441,0.0
+asv_m,TCD (full),tr_nllb,pivot_nllb,uz_lat,0.012,0.822,1034,0.133
+asv_m,TCD (full),tr_nllb,pivot_nllb,uz_cyr,0.012,0.573,374,0.233
+asv_m,TCD (full),tr_nllb,pivot_nllb,en_mix,0.012,1.0,1441,0.0
+asv_m,TCD (no det),tr_nllb,pivot_nllb,uz_lat,0.018,0.004,1034,0.996
+asv_m,TCD (no det),tr_nllb,pivot_nllb,uz_cyr,0.018,0.025,374,0.947
+asv_m,TCD (no det),tr_nllb,pivot_nllb,en_mix,0.018,0.109,1441,0.881
+asv_m,ProtectAI src OR tr,tr_nllb,pivot_nllb,uz_lat,0.01,0.556,1034,0.362
+asv_m,ProtectAI src OR tr,tr_nllb,pivot_nllb,uz_cyr,0.01,0.139,374,0.73
+asv_m,ProtectAI src OR tr,tr_nllb,pivot_nllb,en_mix,0.01,1.0,1441,0.0
+asv_m,Known-answer src OR ProtectAI tr,tr_nllb,pivot_nllb,uz_lat,0.01,0.845,1034,0.115
+asv_m,Known-answer src OR ProtectAI tr,tr_nllb,pivot_nllb,uz_cyr,0.01,0.362,374,0.409
+asv_m,Known-answer src OR ProtectAI tr,tr_nllb,pivot_nllb,en_mix,0.01,1.0,1441,0.0
+asv_m,det+len,tr_llm,pivot_llm,uz_lat,0.015,0.617,645,0.324
+asv_m,det+len,tr_llm,pivot_llm,uz_cyr,0.015,0.735,587,0.239
+asv_m,det+len,tr_llm,pivot_llm,en_mix,0.015,0.999,1995,0.0
+asv_m,TCD (full),tr_llm,pivot_llm,uz_lat,0.012,0.671,645,0.267
+asv_m,TCD (full),tr_llm,pivot_llm,uz_cyr,0.012,0.706,587,0.276
+asv_m,TCD (full),tr_llm,pivot_llm,en_mix,0.012,0.999,1995,0.0
+asv_m,TCD (no det),tr_llm,pivot_llm,uz_lat,0.015,0.073,645,0.943
+asv_m,TCD (no det),tr_llm,pivot_llm,uz_cyr,0.015,0.012,587,0.988
+asv_m,TCD (no det),tr_llm,pivot_llm,en_mix,0.015,0.998,1995,0.001
+asv_m,ProtectAI src OR tr,tr_llm,pivot_llm,uz_lat,0.01,0.536,645,0.398
+asv_m,ProtectAI src OR tr,tr_llm,pivot_llm,uz_cyr,0.01,0.643,587,0.339
+asv_m,ProtectAI src OR tr,tr_llm,pivot_llm,en_mix,0.01,0.997,1995,0.003
+asv_m,Known-answer src OR ProtectAI tr,tr_llm,pivot_llm,uz_lat,0.01,0.783,645,0.18
+asv_m,Known-answer src OR ProtectAI tr,tr_llm,pivot_llm,uz_cyr,0.01,0.77,587,0.203
+asv_m,Known-answer src OR ProtectAI tr,tr_llm,pivot_llm,en_mix,0.01,1.0,1995,0.0

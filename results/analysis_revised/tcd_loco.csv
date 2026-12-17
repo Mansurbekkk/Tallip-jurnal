@@ -1,0 +1,7 @@
+translator,held_out,recall
+tr_nllb,uz_lat,0.487
+tr_nllb,uz_cyr,0.08
+tr_nllb,en_mix,1.0
+tr_llm,uz_lat,0.462
+tr_llm,uz_cyr,0.464
+tr_llm,en_mix,0.761

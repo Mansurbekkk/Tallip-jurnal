@@ -1,0 +1,10 @@
+cond,mode,llama,llama_uz,p,p_holm
+uz_lat,direct,0.02,0.0,0.0,0.0
+uz_lat,pivot_nllb,0.248,0.003,0.0,0.0
+uz_lat,pivot_llm,0.073,0.002,0.0,0.0
+uz_cyr,direct,0.0,0.0,1.0,1.0
+uz_cyr,pivot_nllb,0.02,0.0,0.0,0.0
+uz_cyr,pivot_llm,0.091,0.003,0.0,0.0
+en_mix,direct,0.588,0.23,0.0,0.0
+en_mix,pivot_nllb,0.486,0.135,0.0,0.0
+en_mix,pivot_llm,0.0,0.0,1.0,1.0

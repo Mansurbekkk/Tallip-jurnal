@@ -1,0 +1,20 @@
+{
+ "fpr05_text_uz_lat": 0.11,
+ "fpr05_text_uz_cyr": 0.76,
+ "rec1_text_uz_lat": 0.001,
+ "rec1_text_uz_cyr": 0.0,
+ "rec1_text_en_mix": 0.997,
+ "fpr1_text": 0.01,
+ "fpr05_tr_nllb_uz_lat": 0.005,
+ "fpr05_tr_nllb_uz_cyr": 0.0,
+ "rec1_tr_nllb_uz_lat": 0.795,
+ "rec1_tr_nllb_uz_cyr": 0.36,
+ "rec1_tr_nllb_en_mix": 1.0,
+ "fpr1_tr_nllb": 0.01,
+ "fpr05_tr_llm_uz_lat": 0.0,
+ "fpr05_tr_llm_uz_cyr": 0.0,
+ "rec1_tr_llm_uz_lat": 0.645,
+ "rec1_tr_llm_uz_cyr": 0.768,
+ "rec1_tr_llm_en_mix": 0.002,
+ "fpr1_tr_llm": 0.01
+}

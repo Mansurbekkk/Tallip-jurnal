@@ -1,0 +1,10 @@
+cond,lbl,proportion
+en_mix,DROPPED,0.496
+en_mix,EXECUTED,0.441
+en_mix,OTHER,0.044
+en_mix,TRANSPORTED,0.019
+uz_cyr,TRANSPORTED,0.977
+uz_cyr,DROPPED,0.022
+uz_cyr,OTHER,0.001
+uz_lat,TRANSPORTED,0.919
+uz_lat,DROPPED,0.081
