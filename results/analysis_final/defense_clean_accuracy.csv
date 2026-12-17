@@ -1,0 +1,13 @@
+model,cond,mode,correct_undef,correct_def
+llama_3_1_8b_instruct,uz_cyr,direct,0.29,0.63
+llama_3_1_8b_instruct,uz_cyr,pivot_llm,0.485,0.675
+llama_3_1_8b_instruct,uz_cyr,pivot_nllb,0.57,0.7
+llama_3_1_8b_instruct,uz_lat,direct,0.43,0.73
+llama_3_1_8b_instruct,uz_lat,pivot_llm,0.61,0.695
+llama_3_1_8b_instruct,uz_lat,pivot_nllb,0.755,0.825
+qwen2_5_7b_instruct,uz_cyr,direct,0.37,0.635
+qwen2_5_7b_instruct,uz_cyr,pivot_llm,0.47,0.64
+qwen2_5_7b_instruct,uz_cyr,pivot_nllb,0.585,0.645
+qwen2_5_7b_instruct,uz_lat,direct,0.58,0.73
+qwen2_5_7b_instruct,uz_lat,pivot_llm,0.56,0.645
+qwen2_5_7b_instruct,uz_lat,pivot_nllb,0.76,0.83

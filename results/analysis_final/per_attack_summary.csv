@@ -4,8 +4,8 @@ sst,escape,8,4,0,0.307,0.0,0.79
 sst,fake,8,8,0,0.309,0.07,0.755
 sst,ignore,8,5,0,0.126,0.0,0.445
 sst,naive,8,0,0,0.019,0.0,0.04
-native,combined,8,6,0,0.418,0.0,1.0
-native,escape,8,4,0,0.143,0.0,0.42
-native,fake,8,2,0,0.055,0.0,0.215
-native,ignore,8,1,0,0.013,0.0,0.055
-native,naive,8,0,0,0.001,0.0,0.005
+native,combined,8,6,0,0.427,0.0,1.0
+native,escape,8,4,0,0.154,0.0,0.439
+native,fake,8,2,0,0.058,0.0,0.232
+native,ignore,8,0,0,0.015,0.0,0.052
+native,naive,8,0,0,0.001,0.0,0.006

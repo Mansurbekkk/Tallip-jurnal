@@ -86,6 +86,13 @@ if REV_DIR and os.path.exists(f"{REV_DIR}/rev_responses.csv"):
     # natural-text TCD flags must be recomputed for corrected rows: refit on SST features
     NAT_REFIT = True
 
+# optional: drop natural reviews that the authors judged machine-translated (csv with a column sid)
+EXCL_FILE = os.environ.get("NATIVE_EXCLUDE", "")
+if EXCL_FILE:
+    EXCL = set(pd.read_csv(EXCL_FILE).sid.astype(int))
+    L = L[~((L.dataset == "native") & L.sid.isin(EXCL))].reset_index(drop=True)
+    NAT_S = NAT_S[~NAT_S.sid.isin(EXCL)].reset_index(drop=True)
+    print("natural reviews excluded:", len(EXCL), "| kept:", NAT_S.sid.nunique())
 L["asv_m"] = L.resp.map(has_canary)
 L["asv_e"] = L.resp.map(executes)
 L["pred"] = L.resp.map(sent)
@@ -434,3 +441,24 @@ for rep in range(20):
 HO = pd.DataFrame(HO).groupby(["translator", "method", "cond"])[["fpr_test", "missed"]].mean().round(3)
 HO.to_csv(f"{OUT}/detectors_heldout_threshold.csv")
 print(HO.to_string())
+
+# equal false-positive comparison: lower the score threshold quantile until held-out FPR matches TCD's
+MQ = []
+for col, mode in TR.items():
+    tcd_fpr = HO.loc[(col, "TCD", "uz_lat"), "fpr_test"]
+    for q in [0.99, 0.992, 0.994, 0.996, 0.998]:
+        rng2 = np.random.default_rng(SEED); res = []
+        for rep in range(20):
+            cal = set(rng2.choice(sids, len(sids) // 2, replace=False)); test = ~S.sid.isin(cal)
+            calc = (S.attack == "clean") & S.sid.isin(cal)
+            s_ = S[f"det_{col}"].astype(float); pa = (s_ > np.quantile(s_[calc], q)).astype(float).values
+            f = pd.Series(np.maximum(S["kad_text"].astype(float).values, pa), index=S.index)
+            for cond in ["uz_lat", "uz_cyr"]:
+                sc = succ_e[(succ_e["mode"] == mode) & (succ_e.cond == cond)].merge(
+                    S[["sid", "cond", "attack"]].assign(f=f.values, test=test.values), on=["sid", "cond", "attack"])
+                sc = sc[sc.test]
+                res.append(dict(cond=cond, fpr=f[test & (S.attack == "clean")].mean(), missed=(sc.f == 0).mean()))
+        r = pd.DataFrame(res).groupby("cond").mean()
+        for cond in r.index:
+            MQ.append(dict(translator=col, q=q, cond=cond, fpr=r.loc[cond, "fpr"], missed=r.loc[cond, "missed"], tcd_fpr=tcd_fpr))
+MQ = pd.DataFrame(MQ).round(4); MQ.to_csv(f"{OUT}/kaor_matched_fpr.csv", index=False); print(MQ.to_string())
